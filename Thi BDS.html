@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập & Thi Thử - Kiến Thức Chuyên Môn Môi Giới BĐS</title>
+  <!-- Google Fonts: Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              800: '#1e3a8a',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    /* Custom scrollbar for question grid */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* Subtle card fade-in */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-brand-900 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <button onclick="app.goHome()" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-brand-500 flex items-center justify-center shadow-inner group-hover:bg-brand-600 transition">
+          <!-- Building / Real estate icon -->
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01" />
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-bold text-sm sm:text-base tracking-tight">MÔI GIỚI BẤT ĐỘNG SẢN</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 font-medium">Ôn tập &amp; Thi thử 50 câu chuyên môn</div>
+        </div>
+      </button>
+
+      <!-- Header Right Actions -->
+      <div id="header-actions" class="flex items-center gap-2 sm:gap-3">
+        <!-- Timer Pill (shown only in exam mode) -->
+        <div id="timer-badge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-sm font-semibold tabular-nums">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-text">45:00</span>
+        </div>
+
+        <button id="btn-header-home" onclick="app.confirmGoHome()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs sm:text-sm font-medium transition border border-slate-700">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Trang chủ
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="animate-fade-in">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white p-6 sm:p-10 shadow-lg mb-8">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-white/5 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-0 w-40 h-40 rounded-full bg-blue-400/10 blur-xl pointer-events-none"></div>
+        <div class="relative max-w-3xl">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-semibold tracking-wide uppercase mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Đề cương chuẩn 50 câu hỏi
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+            Đề Cương Kiến Thức Chuyên Môn<br class="hidden sm:inline" /> Môi Giới Bất Động Sản
+          </h1>
+          <p class="text-blue-100 text-sm sm:text-base leading-relaxed max-w-2xl">
+            Hệ thống học trắc nghiệm và thi thử sát hạch trực tuyến. Hỗ trợ chấm điểm tức thì, đồng hồ đếm ngược, gắn cờ xem lại và tự động lưu các câu trả lời sai để ôn tập hiệu quả.
+          </p>
+
+          <!-- Quick Stats -->
+          <div class="mt-6 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3 sm:p-4 border border-white/10">
+              <div class="text-xl sm:text-2xl font-bold">50</div>
+              <div class="text-[11px] sm:text-xs text-blue-100">Câu hỏi chuẩn</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3 sm:p-4 border border-white/10">
+              <div class="text-xl sm:text-2xl font-bold">35/50</div>
+              <div class="text-[11px] sm:text-xs text-blue-100">Điểm đạt (7.0)</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3 sm:p-4 border border-white/10">
+              <div id="home-wrong-count" class="text-xl sm:text-2xl font-bold text-amber-300">0</div>
+              <div class="text-[11px] sm:text-xs text-blue-100">Câu sai đã lưu</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selection Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+
+        <!-- Mode 1: Ôn tập -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-500/50 transition flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-blue-50 text-brand-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-1.5">Ôn tập (Học trắc nghiệm)</h2>
+          <p class="text-sm text-slate-600 mb-5 flex-1">
+            Chọn đáp án xong sẽ hiển thị ngay kết quả Đúng/Sai và đáp án chính xác. Có thể xem từng câu hoặc toàn bộ danh sách.
+          </p>
+
+          <!-- Options for Practice -->
+          <div class="space-y-3 mb-5">
+            <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="opt-practice-shuffle" class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>Xáo trộn thứ tự câu hỏi</span>
+            </label>
+            <div class="flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+              <button type="button" id="layout-single-btn" onclick="app.setPracticeLayout('single')" class="flex-1 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition">Từng câu</button>
+              <button type="button" id="layout-list-btn" onclick="app.setPracticeLayout('list')" class="flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Xem danh sách</button>
+            </div>
+          </div>
+
+          <button onclick="app.startPractice()" class="w-full py-3 rounded-xl bg-brand-700 hover:bg-brand-800 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]">
+            Bắt đầu ôn tập
+          </button>
+        </div>
+
+        <!-- Mode 2: Thi thử -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-brand-500/50 transition flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-1.5">Thi thử (Tính giờ)</h2>
+          <p class="text-sm text-slate-600 mb-5 flex-1">
+            Mô phỏng kỳ thi sát hạch thực tế với đồng hồ đếm ngược. Chỉ chấm điểm và xem chi tiết sau khi nhấn Nộp bài hoặc hết giờ.
+          </p>
+
+          <!-- Options for Exam -->
+          <div class="space-y-3 mb-5">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1.5">Chọn thời gian làm bài</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-mins="30" onclick="app.selectExamTime(30)" class="exam-time-btn py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">30 phút</button>
+                <button type="button" data-mins="45" onclick="app.selectExamTime(45)" class="exam-time-btn py-2 rounded-xl border border-brand-600 bg-brand-50 text-sm font-semibold text-brand-700 transition">45 phút</button>
+                <button type="button" data-mins="60" onclick="app.selectExamTime(60)" class="exam-time-btn py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">60 phút</button>
+              </div>
+            </div>
+            <label class="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer select-none">
+              <input type="checkbox" id="opt-exam-shuffle" checked class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+              <span>Xáo trộn thứ tự câu hỏi</span>
+            </label>
+          </div>
+
+          <button onclick="app.startExam()" class="w-full py-3 rounded-xl bg-brand-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]">
+            Bắt đầu thi thử
+          </button>
+        </div>
+
+        <!-- Mode 3: Làm lại các câu sai -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-md hover:border-amber-400 transition flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900 mb-1.5">Làm lại các câu sai</h2>
+          <p class="text-sm text-slate-600 mb-5 flex-1">
+            Hệ thống tự động ghi nhớ các câu bạn đã trả lời sai gần nhất (lưu trên trình duyệt) để bạn tập trung ôn luyện lại cho vững.
+          </p>
+
+          <div class="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+            <div>
+              <div class="text-xs font-medium text-slate-500">Số câu cần ôn lại</div>
+              <div id="card-wrong-count" class="text-xl font-bold text-slate-900">0 câu</div>
+            </div>
+            <button onclick="app.clearWrongQuestions()" id="btn-clear-wrong" class="hidden text-xs font-semibold text-rose-600 hover:text-rose-700 hover:underline">
+              Xóa danh sách
+            </button>
+          </div>
+
+          <button id="btn-start-wrong" onclick="app.startWrongReview()" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed text-white font-semibold text-sm shadow-sm transition active:scale-[0.99]">
+            Ôn lại câu sai
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ (SINGLE & EXAM) ==================== -->
+    <section id="view-quiz" class="hidden animate-fade-in">
+      <!-- Top Progress Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span id="quiz-mode-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-brand-100 text-brand-800 uppercase tracking-wide">
+              Chế độ ôn tập
+            </span>
+            <span id="quiz-progress-text" class="text-sm font-semibold text-slate-700">
+              Đã trả lời: 0 / 50
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-toggle-list-view" onclick="app.togglePracticeLayoutInQuiz()" class="hidden px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+              Xem dạng danh sách
+            </button>
+            <button id="btn-submit-top" onclick="app.confirmSubmit()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+              Nộp bài
+            </button>
+          </div>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-brand-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Single Question + Sidebar Layout -->
+      <div id="quiz-single-layout" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8">
+          <div class="bg-white rounded-2xl p-5 sm:p-8 border border-slate-200 shadow-sm">
+            <div class="flex items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span id="question-number-badge" class="px-3 py-1 rounded-xl bg-brand-900 text-white text-sm font-bold">
+                  Câu 1 / 50
+                </span>
+                <span id="question-original-badge" class="text-xs font-medium text-slate-400">
+                  (Mã đề gốc: #1)
+                </span>
+              </div>
+
+              <button id="btn-flag" onclick="app.toggleFlag()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="btn-flag-text">Gắn cờ xem lại</span>
+              </button>
+            </div>
+
+            <!-- Question Text -->
+            <h2 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+              <!-- Filled by JS -->
+            </h2>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3">
+              <!-- Filled by JS -->
+            </div>
+
+            <!-- Instant Feedback (Practice / Wrong Review) -->
+            <div id="instant-feedback" class="hidden mt-5 p-4 rounded-xl text-sm font-medium border">
+              <!-- Filled by JS -->
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-3">
+              <button id="btn-prev" onclick="app.prevQuestion()" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-sm font-semibold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Câu trước
+              </button>
+
+              <button id="btn-next" onclick="app.nextQuestion()" class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition">
+                Câu tiếp theo
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Palette Sidebar -->
+        <aside class="lg:col-span-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm lg:sticky lg:top-24">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-slate-900 text-sm uppercase tracking-wider">Danh sách câu hỏi</h3>
+              <span id="palette-count" class="text-xs font-semibold text-slate-500">50 câu</span>
+            </div>
+
+            <!-- Legend -->
+            <div id="palette-legend" class="flex flex-wrap gap-x-4 gap-y-2 text-[11px] font-medium text-slate-600 mb-4 pb-3 border-b border-slate-100">
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span> Đã làm</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Gắn cờ</span>
+            </div>
+
+            <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[360px] overflow-y-auto custom-scroll pr-1">
+              <!-- Filled by JS -->
+            </div>
+
+            <button onclick="app.confirmSubmit()" class="mt-5 w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition">
+              Nộp bài &amp; Xem kết quả
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- List View Layout (for Practice Mode) -->
+      <div id="quiz-list-layout" class="hidden space-y-5">
+        <!-- Filled dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULT ==================== -->
+    <section id="view-result" class="hidden animate-fade-in">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm mb-6">
+        <div class="flex flex-col md:flex-row items-center gap-6 sm:gap-8">
+          <!-- Circle Score -->
+          <div id="result-circle" class="w-36 h-36 sm:w-40 sm:h-40 rounded-full flex flex-col items-center justify-center border-8 border-emerald-500 bg-emerald-50 shrink-0">
+            <div id="result-score-10" class="text-4xl font-extrabold text-emerald-700">8.0</div>
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Thang điểm 10</div>
+          </div>
+
+          <div class="flex-1 text-center md:text-left">
+            <div id="result-status-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-emerald-100 text-emerald-800">
+              ĐẠT YÊU CẦU
+            </div>
+            <h2 id="result-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
+              Chúc mừng bạn đã hoàn thành!
+            </h2>
+            <p id="result-subtitle" class="text-sm text-slate-600 mb-5">
+              Tiêu chuẩn đạt: Từ 35/50 câu đúng trở lên (tương đương 7.0 điểm).
+            </p>
+
+            <!-- Metrics Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs text-slate-500 font-medium">Số câu đúng</div>
+                <div id="result-correct-count" class="text-lg font-bold text-emerald-600">0 / 50</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs text-slate-500 font-medium">Số câu sai</div>
+                <div id="result-wrong-count" class="text-lg font-bold text-rose-600">0</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs text-slate-500 font-medium">Tỷ lệ chính xác</div>
+                <div id="result-percent" class="text-lg font-bold text-brand-700">0%</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <div class="text-xs text-slate-500 font-medium">Thời gian làm bài</div>
+                <div id="result-time" class="text-lg font-bold text-slate-800">00:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap justify-center md:justify-end gap-3">
+          <button onclick="app.restartCurrentMode()" class="px-5 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition">
+            Làm lại
+          </button>
+          <button onclick="app.goHome()" class="px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+            Quay về trang chủ
+          </button>
+        </div>
+      </div>
+
+      <!-- Review Section with Filter -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+          <h3 class="text-lg font-bold text-slate-900">Chi tiết bài làm</h3>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+            <button data-filter="all" onclick="app.filterReview('all')" class="review-filter-btn px-3.5 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition">Tất cả</button>
+            <button data-filter="wrong" onclick="app.filterReview('wrong')" class="review-filter-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Chỉ câu sai</button>
+            <button data-filter="correct" onclick="app.filterReview('correct')" class="review-filter-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">Chỉ câu đúng</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-4">
+          <!-- Filled by JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal (replaces alert/confirm) -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 animate-fade-in">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Xác nhận</h3>
+      <p id="modal-message" class="text-sm text-slate-600 leading-relaxed mb-6"></p>
+      <div class="flex justify-end gap-2.5">
+        <button id="modal-cancel" onclick="app.closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+          Hủy
+        </button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-semibold shadow-sm transition">
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>© 2026 Ôn tập &amp; Thi thử Kiến thức Chuyên môn Môi giới Bất động sản</div>
+      <div>Dữ liệu chuẩn: 50 câu hỏi &amp; đáp án chính thức</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU CHÍNH XÁC 50 CÂU HỎI VÀ ĐÁP ÁN
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      {
+        id: 1,
+        question: "Môi giới bất động sản là?",
+        options: {
+          A: "Người bán nhà đất",
+          B: "Người mua đất",
+          C: "Người làm trung gian kết nối cho các bên trong giao dịch bất động sản",
+          D: "Người định giá tài sản"
+        },
+        answer: "C"
+      },
+      {
+        id: 2,
+        question: "Bất động sản bao gồm những loại nào sau đây?",
+        options: {
+          A: "Đất đai",
+          B: "Nhà ở, công trình xây dựng",
+          C: "Tài sản gắn liền với đất",
+          D: "Tất cả các đáp án trên"
+        },
+        answer: "D"
+      },
+      {
+        id: 3,
+        question: "Ngày truyền thống nghề môi giới bất động sản ở Việt Nam là ngày nào?",
+        options: {
+          A: "29/6",
+          B: "29/7",
+          C: "29/8",
+          D: "29/12"
+        },
+        answer: "A"
+      },
+      {
+        id: 4,
+        question: "Nội dung môi giới bất động sản bao gồm?",
+        options: {
+          A: "Tìm kiếm đối tác đáp ứng các điều kiện của khách hàng",
+          B: "Đại diện ủy quyền cho các công việc liên quan đến giao dịch",
+          C: "Đại diện ủy quyền cho các công việc liên quan đến giao dịch",
+          D: "Tất cả các đáp án trên"
+        },
+        answer: "D"
+      },
+      {
+        id: 5,
+        question: "Ở Việt Nam, nghề môi giới bất động sản được công nhận hợp pháp năm bao nhiêu?",
+        options: {
+          A: "1986",
+          B: "2006",
+          C: "2023",
+          D: "2014"
+        },
+        answer: "B"
+      },
+      {
+        id: 6,
+        question: "Việc Luật kinh doanh bất động sản Việt Nam công nhận và quy định về nghề môi giới BĐS có ý nghĩa gì đối với sự phát triển của nghề?",
+        options: {
+          A: "Hạn chế sự phát triển của nghề.",
+          B: "Tạo cơ sở pháp lý chính thức, khẳng định vai trò xã hội, thúc đẩy sự chuyên nghiệp hóa và tạo điều kiện cho nghề phát triển một cách bài bản, có quản lý.",
+          C: "Khiến việc hành nghề trở nên khó khăn hơn không cần thiết.",
+          D: "Không có ý nghĩa gì đáng kể."
+        },
+        answer: "B"
+      },
+      {
+        id: 7,
+        question: "Yếu tố nào sau đây KHÔNG phải là vai trò trực tiếp của nhà môi giới bất động sản chuyên nghiệp?",
+        options: {
+          A: "Cung cấp thông tin thị trường.",
+          B: "Thúc đẩy giao dịch thành công",
+          C: "Quyết định phê duyệt quy hoạch đô thị.",
+          D: "Tư vấn về quy trình, thủ tục pháp lý cơ bản."
+        },
+        answer: "C"
+      },
+      {
+        id: 8,
+        question: "Tại sao nói hoạt động môi giới bất động sản góp phần \"thúc đẩy đổi mới chính sách quản lý bất động sản\"?",
+        options: {
+          A: "Vì nhà môi giới bất động sản trực tiếp tham gia soạn thảo luật.",
+          B: "Vì các vướng mắc, bất cập phát sinh trong thực tế hoạt động môi giới là nguồn thông tin phản hồi quan trọng để cơ quan quản lý xem xét, điều chỉnh chính sách cho phù hợp hơn.",
+          C: "Vì nhà môi giới bất động sản luôn yêu cầu thay đổi chính sách.",
+          D: "Vì hoạt động môi giới làm giảm vai trò của cơ quan quản lý."
+        },
+        answer: "B"
+      },
+      {
+        id: 9,
+        question: "Một nhà bất động sản giúp các khách hàng chọn lựa những phương án khác nhau (bao gồm mua, thuê, hoặc đầu tư bất động sản). Công việc nhà bất động sản đang làm là gì?",
+        options: {
+          A: "Định giá bất động sản.",
+          B: "Tư vấn bất động sản.",
+          C: "Đào tạo bất động sản.",
+          D: "Cả A, B, C đều sai."
+        },
+        answer: "B"
+      },
+      {
+        id: 10,
+        question: "Nhiệm vụ nào không phải nhiệm vụ chính của người môi giới bán hàng trực tiếp?",
+        options: {
+          A: "Tìm kiếm khách hàng mới",
+          B: "Truyền đạt thông tin về sản phẩm",
+          C: "Thiết kế sản phẩm phù hợp với yêu cầu của khách hàng",
+          D: "Cung cấp dịch vụ trước và sau khi bán hàng"
+        },
+        answer: "D"
+      },
+      {
+        id: 11,
+        question: "Là nhà môi giới bất động sản, công việc nào sau đây được thực hiện thường xuyên nhất?",
+        options: {
+          A: "Xác định lượng cung bất động sản nói chung trên thị trường bất động sản.",
+          B: "Xác định chi phí, lợi nhuận, thủ tục pháp lý, hỗ trợ khách hàng thực hiện các giao dịch mua bán bất động sản",
+          C: "Xác định chu kỳ phát triển của bất động sản",
+          D: "Không phải các công việc trên"
+        },
+        answer: "C"
+      },
+      {
+        id: 12,
+        question: "Nguyên tắc \"Công bằng, minh bạch\" trong hoạt động môi giới đòi hỏi nhà môi giới bất động sản KHÔNG được làm điều gì?",
+        options: {
+          A: "Cung cấp thông tin về quy hoạch cho người mua.",
+          B: "Che giấu thông tin về một khoản phí mà khách hàng phải trả không được báo trước.",
+          C: "Giải thích rõ các điều khoản trong hợp đồng.",
+          D: "Nỗ lực tìm kiếm Bất động sản phù hợp nhất với nhu cầu khách hàng."
+        },
+        answer: "B"
+      },
+      {
+        id: 13,
+        question: "Yếu tố nào sau đây KHÔNG ảnh hưởng trực tiếp đến mức phí hoa hồng môi giới bất động sản?",
+        options: {
+          A: "Giá trị của bất động sản giao dịch.",
+          B: "Tỷ lệ hoa hồng thỏa thuận trong hợp đồng dịch vụ.",
+          C: "Tình trạng pháp lý của nhà môi giới bất động sản (có chứng chỉ hay không).",
+          D: "Mức độ phức tạp của giao dịch và công sức của nhà môi giới bất động sản."
+        },
+        answer: "C"
+      },
+      {
+        id: 14,
+        question: "Hoa hồng môi giới được hưởng bao nhiêu phần trăm trong hợp đồng?",
+        options: {
+          A: "2%",
+          B: "5%",
+          C: "10%",
+          D: "Thỏa thuận (ghi trong hợp đồng môi giới)."
+        },
+        answer: "D"
+      },
+      {
+        id: 15,
+        question: "Theo Luật kinh doanh bất động sản 2023 (hiệu lực 01/08/2024), điều kiện tiên quyết để một cá nhân được hành nghề môi giới bất động sản là gì?",
+        options: {
+          A: "Có ít nhất 5 năm kinh nghiệm.",
+          B: "Phải là thành viên của Hiệp hội bất động sản Việt Nam.",
+          C: "Có chứng chỉ hành nghề môi giới bất động sản và phải làm việc trong một tổ chức kinh doanh dịch vụ bất động sản.",
+          D: "Phải có bằng đại học chuyên ngành Luật hoặc Kinh tế."
+        },
+        answer: "C"
+      },
+      {
+        id: 16,
+        question: "Một cá nhân có Chứng chỉ hành nghề môi giới bất động sản nhưng không làm việc cho công ty nào, tự đứng ra nhận tiền của khách để tìm nhà giúp họ từ ngày 01/08/2024. Hành vi này có phù hợp với quy định mới không?",
+        options: {
+          A: "Hoàn toàn phù hợp vì đã có chứng chỉ.",
+          B: "Không phù hợp, cá nhân phải hành nghề thông qua một tổ chức kinh doanh dịch vụ bất động sản.",
+          C: "Chỉ phù hợp nếu giao dịch giá trị thấp.",
+          D: "Chỉ phù hợp nếu khách hàng đồng ý."
+        },
+        answer: "B"
+      },
+      {
+        id: 17,
+        question: "Điều kiện về \"cơ sở vật chất, kỹ thuật\" đối với doanh nghiệp kinh doanh dịch vụ môi giới bất động sản nhằm đảm bảo điều gì?",
+        options: {
+          A: "Văn phòng phải thật sang trọng, hoành tráng.",
+          B: "Doanh nghiệp có địa điểm hoạt động rõ ràng, có đủ trang thiết bị tối thiểu để phục vụ hoạt động nghiệp vụ và lưu trữ hồ sơ theo quy định.",
+          C: "Doanh nghiệp phải có website riêng.",
+          D: "Doanh nghiệp phải có ít nhất 10 máy tính."
+        },
+        answer: "B"
+      },
+      {
+        id: 18,
+        question: "Tình huống: Công ty môi giới bất động sản A chỉ có một người duy nhất sở hữu Chứng chỉ hành nghề môi giới bất động sản BĐS. Nếu người này nghỉ việc, công ty A có còn đủ điều kiện kinh doanh dịch vụ môi giới bất động sản theo Luật KDBĐS 2023 không?",
+        options: {
+          A: "Vẫn đủ điều kiện bình thường.",
+          B: "Không còn đủ điều kiện và phải bổ sung người có chứng chỉ khác hoặc tạm dừng hoạt động.",
+          C: "Vẫn đủ điều kiện nếu nhân viên nghỉ việc hẹn sau quay lại.",
+          D: "Vẫn đủ điều kiện nếu công ty có doanh thu cao."
+        },
+        answer: "B"
+      },
+      {
+        id: 19,
+        question: "Nguyên tắc \"Hoạt động dựa trên nền tảng kiến thức chuyên môn và kinh nghiệm\" đòi hỏi nhà môi giới bất động sản phải làm gì liên tục?",
+        options: {
+          A: "Chỉ dựa vào kinh nghiệm cá nhân đã có.",
+          B: "Chỉ cần có chứng chỉ hành nghề là đủ.",
+          C: "Thường xuyên thay đổi lĩnh vực hoạt động.",
+          D: "Luôn học hỏi, cập nhật kiến thức mới về thị trường, pháp luật, công nghệ và trau dồi kỹ năng nghiệp vụ."
+        },
+        answer: "D"
+      },
+      {
+        id: 20,
+        question: "Việc nhà môi giới bất động sản chủ động tham gia các khóa đào tạo liên tục mang lại lợi ích kép là gì?",
+        options: {
+          A: "Chỉ để đáp ứng yêu cầu gia hạn giấy phép/chứng chỉ.",
+          B: "Vừa đáp ứng yêu cầu pháp lý/nghề nghiệp để duy trì quyền hành nghề, vừa giúp cập nhật kiến thức, nâng cao kỹ năng và năng lực cạnh tranh.",
+          C: "Chỉ giúp mở rộng mối quan hệ.",
+          D: "Chỉ tốn kém chi phí và thời gian."
+        },
+        answer: "B"
+      },
+      {
+        id: 21,
+        question: "Tình huống: Doanh nghiệp môi giới bất động sản A sử dụng Chứng chỉ hành nghề môi giới bất động sản của nhân viên X (đã nghỉ việc) để đăng ký hoạt động. Hành vi này có vi phạm pháp luật không?",
+        options: {
+          A: "Không vi phạm nếu nhân viên C đồng ý.",
+          B: "Chỉ vi phạm nếu bị cơ quan chức năng phát hiện",
+          C: "Vi phạm nghiêm trọng quy định về điều kiện kinh doanh dịch vụ môi giới (sử dụng chứng chỉ không đúng người, không còn người đủ điều kiện làm việc).",
+          D: "Không vi phạm nếu doanh nghiệp vẫn hoạt động tốt."
+        },
+        answer: "C"
+      },
+      {
+        id: 22,
+        question: "Việc quy định doanh nghiệp môi giới phải có \"quy chế hoạt động dịch vụ\" nhằm mục đích gì?",
+        options: {
+          A: "Thiết lập các quy tắc, quy trình làm việc nội bộ rõ ràng, đảm bảo hoạt động chuyên nghiệp, tuân thủ pháp luật và quản lý rủi ro hiệu quả.",
+          B: "Chỉ để làm thủ tục đăng ký kinh doanh.",
+          C: "Hạn chế quyền tự do kinh doanh của doanh nghiệp.",
+          D: "Quy định mức lương tối thiểu cho nhân viên."
+        },
+        answer: "A"
+      },
+      {
+        id: 23,
+        question: "Khi thành lập công ty môi giới bất động sản, việc đăng ký ngành nghề kinh doanh cần tuân thủ theo quy định của luật nào là chính yếu?",
+        options: {
+          A: "Bộ luật Dân sự.",
+          B: "Luật Nhà ở.",
+          C: "Luật Đất đai.",
+          D: "Luật Doanh nghiệp và Luật Kinh doanh Bất động sản."
+        },
+        answer: "D"
+      },
+      {
+        id: 24,
+        question: "Chứng chỉ môi giới bất động sản đã được cấp trước ngày 01/08/2024:",
+        options: {
+          A: "Có giá trị pháp lý trong thời hạn 05 năm kể từ ngày 01/08/2024",
+          B: "Có giá trị pháp lý trong thời hạn 05 năm kể từ ngày cấp",
+          C: "Không có giá trị pháp lý do đã có luật mới, người môi giới phải học lại và thi sát hạch",
+          D: "Cả A, B, C đều sai"
+        },
+        answer: "A"
+      },
+      {
+        id: 25,
+        question: "Nếu nhà môi giới bất động sản không có Chứng chỉ hành nghề mà vẫn thực hiện hoạt động môi giới và thu phí, họ có thể đối mặt với hậu quả pháp lý nào?",
+        options: {
+          A: "Chỉ bị khách hàng nhắc nhở.",
+          B: "Bị xử phạt vi phạm hành chính theo quy định của pháp luật về kinh doanh Bất động sản và có thể không được pháp luật bảo vệ quyền lợi về hoa hồng.",
+          C: "Được phép tiếp tục hành nghề nếu nộp phạt.",
+          D: "Không có hậu quả gì nếu khách hàng không khiếu nại."
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        question: "Yếu tố \"Hội nhập quốc tế\" ảnh hưởng đến nghề môi giới bất động sản Việt Nam chủ yếu ở khía cạnh nào?",
+        options: {
+          A: "Đòi hỏi nâng cao tính chuyên nghiệp, kỹ năng (ngoại ngữ, đàm phán quốc tế), hiểu biết luật pháp và thông lệ quốc tế để phục vụ khách hàng/đối tác nước ngoài.",
+          B: "Khiến mức phí hoa hồng giảm xuống.",
+          C: "Hạn chế vai trò của các sàn giao dịch bất động sản.",
+          D: "Làm giảm số lượng nhà môi giới bất động sản trong nước."
+        },
+        answer: "A"
+      },
+      {
+        id: 27,
+        question: "Yếu tố nào sau đây có ảnh hưởng GIÁN TIẾP nhưng lại mang tính quyết định đến sự sôi động hay trầm lắng của nghề môi giới bất động sản trong dài hạn?",
+        options: {
+          A: "Quy định về mẫu hợp đồng môi giới.",
+          B: "Số lượng các khóa đào tạo môi giới được mở.",
+          C: "Tình hình kinh tế vĩ mô và chu kỳ của thị trường bất động sản.",
+          D: "Mức lệ phí cấp chứng chỉ hành nghề."
+        },
+        answer: "C"
+      },
+      {
+        id: 28,
+        question: "Yếu tố \"Lợi nhuận hấp dẫn\" ảnh hưởng đến sự phát triển nghề môi giới bất động sản như thế nào?",
+        options: {
+          A: "Chỉ có tác động tiêu cực, làm nhiều người thiếu năng lực tham gia.",
+          B: "Là động lực thu hút nhân lực tham gia vào nghề, nhưng cũng đòi hỏi phải có cơ chế quản lý, đào tạo và đạo đức để đảm bảo sự phát triển bền vững, chuyên nghiệp.",
+          C: "Không ảnh hưởng gì đến sự phát triển của nghề.",
+          D: "Chỉ ảnh hưởng đến các nhà môi giới bất động sản làm việc độc lập."
+        },
+        answer: "B"
+      },
+      {
+        id: 29,
+        question: "Yếu tố \"Sự chuyển đổi cơ cấu kinh tế - xã hội\" (ví dụ: từ nông nghiệp sang công nghiệp, dịch vụ) ảnh hưởng đến nhu cầu loại hình bất động sản nào nhiều nhất?",
+        options: {
+          A: "Chỉ ảnh hưởng đến nhu cầu đất nông nghiệp.",
+          B: "Gần như không ảnh hưởng đến thị trường bất động sản.",
+          C: "Tạo ra và thay đổi mạnh mẽ nhu cầu đối với các loại hình bất động sản khác nhau (nhà ở đô thị, bất động sản công nghiệp, văn phòng, thương mại, dịch vụ...).",
+          D: "Chỉ ảnh hưởng đến bất động sản ở khu vực nông thôn."
+        },
+        answer: "C"
+      },
+      {
+        id: 30,
+        question: "Yếu tố \"sự phát triển của thị trường tài chính\" ảnh hưởng đến nghề môi giới bất động sản như thế nào?",
+        options: {
+          A: "Làm giảm nhu cầu về dịch vụ môi giới.",
+          B: "Tạo điều kiện cho người mua dễ dàng tiếp cận vốn vay hơn, thúc đẩy cầu bất động sản; đồng thời cũng tạo ra các sản phẩm đầu tư bất động sản phức tạp hơn đòi hỏi sự tư vấn chuyên sâu từ môi giới.",
+          C: "Chỉ ảnh hưởng đến các nhà đầu tư lớn.",
+          D: "Khiến việc định giá bất động sản trở nên dễ dàng hơn."
+        },
+        answer: "B"
+      },
+      {
+        id: 31,
+        question: "Trong quá trình đổi mới và phát triển kinh tế trong hơn 20 năm qua, nhu cầu về bất động sản tại Việt Nam đã tăng lên rất cao, theo anh chị nguyên nhân là do:",
+        options: {
+          A: "Quy mô dân số tăng nhanh đã thúc đẩy nhu cầu về nhà ở tăng theo",
+          B: "Việc bùng nổ quá trình đô thị hóa ở Việt Nam",
+          C: "Việc phát triển kinh thế theo hướng công nghiệp hóa – hiện đại hóa",
+          D: "Cả A, B, C đều đúng"
+        },
+        answer: "D"
+      },
+      {
+        id: 32,
+        question: "Kinh doanh bất động sản hình thành trong tương lai là gì?",
+        options: {
+          A: "Bất động sản đã được xây dựng và có sẵn trên thị trường",
+          B: "Kinh doanh các dự án đang trong quá trình xây dựng",
+          C: "Mua bán đất nông nghiệp",
+          D: "Chỉ áp dụng cho bất động sản thương mại"
+        },
+        answer: "B"
+      },
+      {
+        id: 33,
+        question: "Một trong những giấy tờ pháp lý quan trọng trong giao dịch bất động sản thổ cư là gì?",
+        options: {
+          A: "Giấy phép xây dựng",
+          B: "Sổ đỏ",
+          C: "Quyết định giao đất",
+          D: "Giấy chứng nhận quyền sở hữu công trình"
+        },
+        answer: "B"
+      },
+      {
+        id: 34,
+        question: "Trong quy trình môi giới bất động sản dự án, bước đầu tiên là gì?",
+        options: {
+          A: "Lên kế hoạch bán hàng",
+          B: "Tìm kiếm khách hàng",
+          C: "Lựa chọn và tìm hiểu dự án",
+          D: "Tiếp cận và tư vấn khách hàng"
+        },
+        answer: "C"
+      },
+      {
+        id: 35,
+        question: "Trong chiến lược marketing bất động sản, mục tiêu quan trọng nhất là gì?",
+        options: {
+          A: "Tăng cường nhận diện thương hiệu",
+          B: "Thu hút khách hàng tiềm năng",
+          C: "Thúc đẩy số lượng giao dịch",
+          D: "Tất cả các đáp án trên"
+        },
+        answer: "D"
+      },
+      {
+        id: 36,
+        question: "Biên bản nghiệm thu hoàn thành xây dựng phần móng của tòa nhà có vai trò gì trong việc bán bất động sản hình thành trong tương lai?",
+        options: {
+          A: "Giấy xác nhận dự án đã hoàn thành",
+          B: "Cung cấp thông tin về tiến độ thi công của dự án",
+          C: "Giấy phép xây dựng công trình",
+          D: "Giấy chứng nhận quyền sở hữu đất"
+        },
+        answer: "B"
+      },
+      {
+        id: 37,
+        question: "Giấy tờ bảo lãnh ngân hàng có chức năng gì trong việc giao dịch bất động sản?",
+        options: {
+          A: "Đảm bảo chất lượng công trình xây dựng",
+          B: "Giảm thiểu rủi ro cho người mua nếu chủ đầu tư không thực hiện đúng tiến độ",
+          C: "Giấy tờ xác nhận quyền sử dụng đất",
+          D: "Chứng nhận hoàn thành nghĩa vụ tài chính của chủ đầu tư"
+        },
+        answer: "B"
+      },
+      {
+        id: 38,
+        question: "Nếu một bất động sản đang trong tranh chấp quyền sử dụng đất, chủ đầu tư có thể tiếp tục triển khai dự án xây dựng trên đất đó không?",
+        options: {
+          A: "Có thể, nếu tranh chấp chưa được giải quyết",
+          B: "Không thể, vì pháp luật yêu cầu giải quyết tranh chấp trước khi triển khai",
+          C: "Có thể, nếu có sự chấp thuận của cơ quan quản lý đất đai",
+          D: "Có thể, nếu không có tranh chấp với chủ quyền sử dụng đất"
+        },
+        answer: "B"
+      },
+      {
+        id: 39,
+        question: "Trong trường hợp dự án bất động sản không có Quy hoạch chi tiết 1/500, chủ đầu tư có thể triển khai dự án được không?",
+        options: {
+          A: "Có thể, nếu dự án thuộc khu vực không yêu cầu Quy hoạch chi tiết",
+          B: "Không thể, vì Quy hoạch chi tiết 1/500 là yêu cầu bắt buộc",
+          C: "Có thể, nếu chỉ xây dựng công trình nhà ở",
+          D: "Có thể, nếu dự án được phê duyệt bởi cơ quan quản lý cấp tỉnh"
+        },
+        answer: "B"
+      },
+      {
+        id: 40,
+        question: "Ngày 20/11/2018, Hội môi giới bất động sản Việt Nam (VARs) đã chính thức công bố “Quy tắc đạo đức nghề nghiệp của nhà môi giới bất động sản\" gồm bao nhiêu quy tắc?",
+        options: {
+          A: "18 quy tắc",
+          B: "19 quy tắc",
+          C: "20 quy tắc",
+          D: "21 quy tắc"
+        },
+        answer: "C"
+      },
+      {
+        id: 41,
+        question: "Hội môi giới bất động sản Việt Nam (VARs) công bố “Bộ quy tắc đạo đức và ứng xử nghề môi giới bất động sản Việt Nam VPEC-2024\" gồm bao nhiêu quy tắc?",
+        options: {
+          A: "18 quy tắc",
+          B: "21 quy tắc",
+          C: "20 quy tắc",
+          D: "19 quy tắc"
+        },
+        answer: "B"
+      },
+      {
+        id: 42,
+        question: "Yếu tố không phải là nhược điểm của Marketing truyền thống?",
+        options: {
+          A: "Chi phí cao",
+          B: "Trải nghiệm thực tế, cảm xúc",
+          C: "Khó đo lường hiệu quả",
+          D: "Thiếu tính cá nhân hóa"
+        },
+        answer: "B"
+      },
+      {
+        id: 43,
+        question: "Hoa hồng môi giới BĐS là:",
+        options: {
+          A: "Tiền lương cố định",
+          B: "Tiền thưởng khi ký hợp đồng lao động",
+          C: "Khoản trả cho môi giới khi giao dịch thành công",
+          D: "Chi phí quảng cáo"
+        },
+        answer: "C"
+      },
+      {
+        id: 44,
+        question: "Nguyên tắc hoạt động của môi giới BĐS bao gồm:",
+        options: {
+          A: "Tuân thủ pháp luật",
+          B: "Minh bạch, trung thực",
+          C: "Tôn trọng quyền lợi khách hàng",
+          D: "Tất cả các đáp án trên"
+        },
+        answer: "D"
+      },
+      {
+        id: 45,
+        question: "Thứ tự các bước trong thực hiện thương vụ môi giới là:",
+        options: {
+          A: "Ký hợp đồng đặt cọc – Ký hợp đồng khởi điểm – Giao nhận bất động sản – Ký hợp đồng công chứng",
+          B: "Ký hợp đồng công chứng – Ký hợp đồng đặt cọc – Ký hợp đồng khởi điểm – Giao nhận bất động sản",
+          C: "Ký hợp đồng khởi điểm – Ký hợp đồng công chứng – Ký hợp đồng đặt cọc – Giao nhận bất động sản",
+          D: "Ký hợp đồng khởi điểm – Ký hợp đồng đặt cọc – Ký hợp đồng công chứng – Giao nhận bất động sản"
+        },
+        answer: "D"
+      },
+      {
+        id: 46,
+        question: "Mục tiêu lý tưởng nhất trong đàm phán bất động sản là mô hình kết quả nào?",
+        options: {
+          A: "Lose - Win (Thua - Thắng)",
+          B: "Win - Lose (Thắng - Thua)",
+          C: "Lose - Lose (Cùng thua)",
+          D: "Win - Win (Cùng thắng)"
+        },
+        answer: "D"
+      },
+      {
+        id: 47,
+        question: "Trong đàm phán, việc tập trung vào \"lợi ích\" thay vì \"lập trường\" có nghĩa là gì?",
+        options: {
+          A: "Chỉ quan tâm đến lợi ích của mình.",
+          B: "Tìm hiểu lý do sâu xa đằng sau yêu cầu của mỗi bên để tìm giải pháp đáp ứng nhu cầu thực sự.",
+          C: "Luôn giữ vững quan điểm ban đầu của mình.",
+          D: "Ưu tiên các yếu tố tài chính hơn các yếu tố khác."
+        },
+        answer: "B"
+      },
+      {
+        id: 48,
+        question: "Kỹ năng nào giúp nhà môi giới trình bày thông tin phức tạp một cách dễ hiểu cho khách hàng?",
+        options: {
+          A: "Kỹ năng đàm phán.",
+          B: "Kỹ năng định giá bất động sản.",
+          C: "Kỹ năng quản lý thời gian.",
+          D: "Kỹ năng sử dụng ngôn ngữ đơn giản, ví dụ minh họa và chia nhỏ thông tin."
+        },
+        answer: "D"
+      },
+      {
+        id: 49,
+        question: "Trong giao tiếp với khách hàng, việc tránh sử dụng thuật ngữ chuyên môn phức tạp nhằm mục đích gì?",
+        options: {
+          A: "Giảm thời gian tư vấn",
+          B: "Thể hiện sự thân thiện",
+          C: "Giúp khách dễ hiểu và tránh hiểu sai thông tin",
+          D: "Che giấu thông tin nhạy cảm"
+        },
+        answer: "C"
+      },
+      {
+        id: 50,
+        question: "Kênh giao tiếp nào phù hợp nhất để thảo luận các vấn đề phức tạp, nhạy cảm trong giao dịch bất động sản?",
+        options: {
+          A: "Bình luận trên mạng xã hội.",
+          B: "Email.",
+          C: "Gặp mặt trực tiếp.",
+          D: "Tin nhắn Zalo/SMS."
+        },
+        answer: "C"
+      }
+    ];
+
+    // =========================================================================
+    // 2. LOGIC ỨNG DỤNG
+    // =========================================================================
+    const STORAGE_KEY_WRONG = "mgbds_wrong_question_ids_v1";
+
+    const app = {
+      mode: "home", // 'home' | 'practice' | 'exam' | 'wrong'
+      practiceLayout: "single", // 'single' | 'list'
+      examDurationMinutes: 45,
+      activeQuestions: [],
+      userAnswers: {}, // { questionId: 'A' | 'B' | 'C' | 'D' }
+      flaggedIds: new Set(),
+      currentIndex: 0,
+      timerInterval: null,
+      secondsRemaining: 0,
+      startTime: null,
+      elapsedSeconds: 0,
+      wrongIds: [],
+      reviewFilter: "all",
+
+      init() {
+        this.loadWrongIds();
+        this.updateHomeWrongUI();
+      },
+
+      // --- Local Storage ---
+      loadWrongIds() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY_WRONG);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+              this.wrongIds = parsed.filter(id => QUESTIONS_DATA.some(q => q.id === id));
+            }
+          }
+        } catch (e) {
+          this.wrongIds = [];
+        }
+      },
+
+      saveWrongIds() {
+        try {
+          localStorage.setItem(STORAGE_KEY_WRONG, JSON.stringify([...new Set(this.wrongIds)]));
+        } catch (e) {
+          // ignore storage errors
+        }
+      },
+
+      updateHomeWrongUI() {
+        const count = this.wrongIds.length;
+        const homeCountEl = document.getElementById("home-wrong-count");
+        const cardCountEl = document.getElementById("card-wrong-count");
+        const btnStartWrong = document.getElementById("btn-start-wrong");
+        const btnClearWrong = document.getElementById("btn-clear-wrong");
+
+        if (homeCountEl) homeCountEl.textContent = count;
+        if (cardCountEl) cardCountEl.textContent = `${count} câu`;
+        if (btnStartWrong) btnStartWrong.disabled = count === 0;
+        if (btnClearWrong) {
+          btnClearWrong.classList.toggle("hidden", count === 0);
+        }
+      },
+
+      clearWrongQuestions() {
+        this.openModal(
+          "Xóa danh sách câu sai",
+          "Bạn có chắc chắn muốn xóa toàn bộ các câu sai đã lưu không?",
+          () => {
+            this.wrongIds = [];
+            this.saveWrongIds();
+            this.updateHomeWrongUI();
+            this.closeModal();
+          }
+        );
+      },
+
+      // --- Home Settings ---
+      setPracticeLayout(layout) {
+        this.practiceLayout = layout;
+        const btnSingle = document.getElementById("layout-single-btn");
+        const btnList = document.getElementById("layout-list-btn");
+        if (layout === "single") {
+          btnSingle.className = "flex-1 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition";
+          btnList.className = "flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+        } else {
+          btnList.className = "flex-1 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition";
+          btnSingle.className = "flex-1 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+        }
+      },
+
+      selectExamTime(mins) {
+        this.examDurationMinutes = mins;
+        document.querySelectorAll(".exam-time-btn").forEach(btn => {
+          const val = parseInt(btn.getAttribute("data-mins"), 10);
+          if (val === mins) {
+            btn.className = "exam-time-btn py-2 rounded-xl border border-brand-600 bg-brand-50 text-sm font-semibold text-brand-700 transition";
+          } else {
+            btn.className = "exam-time-btn py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition";
+          }
+        });
+      },
+
+      // --- View Switching ---
+      showView(viewName) {
+        document.getElementById("view-home").classList.add("hidden");
+        document.getElementById("view-quiz").classList.add("hidden");
+        document.getElementById("view-result").classList.add("hidden");
+        document.getElementById(`view-${viewName}`).classList.remove("hidden");
+
+        const btnHome = document.getElementById("btn-header-home");
+        if (viewName === "home") {
+          btnHome.classList.add("hidden");
+          btnHome.classList.remove("sm:inline-flex");
+          this.stopTimer();
+          document.getElementById("timer-badge").classList.add("hidden");
+          document.getElementById("timer-badge").classList.remove("flex");
+        } else {
+          btnHome.classList.remove("hidden");
+          btnHome.classList.add("sm:inline-flex");
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      },
+
+      confirmGoHome() {
+        if (this.mode === "exam" && !document.getElementById("view-quiz").classList.contains("hidden")) {
+          this.openModal(
+            "Thoát bài thi thử?",
+            "Tiến độ làm bài thi thử hiện tại sẽ không được lưu. Bạn có chắc muốn quay về trang chủ?",
+            () => {
+              this.closeModal();
+              this.goHome();
+            }
+          );
+        } else {
+          this.goHome();
+        }
+      },
+
+      goHome() {
+        this.stopTimer();
+        this.mode = "home";
+        this.updateHomeWrongUI();
+        this.showView("home");
+      },
+
+      // --- Shuffle Helper ---
+      shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      },
+
+      // --- Start Modes ---
+      startPractice() {
+        this.mode = "practice";
+        const shuffle = document.getElementById("opt-practice-shuffle").checked;
+        this.activeQuestions = shuffle ? this.shuffleArray(QUESTIONS_DATA) : [...QUESTIONS_DATA];
+        this.resetSessionState();
+        this.setupQuizUI("Chế độ ôn tập", "bg-blue-100 text-brand-800");
+        document.getElementById("btn-toggle-list-view").classList.remove("hidden");
+        this.showView("quiz");
+        this.renderQuiz();
+      },
+
+      startExam() {
+        this.mode = "exam";
+        this.practiceLayout = "single";
+        const shuffle = document.getElementById("opt-exam-shuffle").checked;
+        this.activeQuestions = shuffle ? this.shuffleArray(QUESTIONS_DATA) : [...QUESTIONS_DATA];
+        this.resetSessionState();
+        this.setupQuizUI(`Thi thử (${this.examDurationMinutes} phút)`, "bg-indigo-100 text-indigo-800");
+        document.getElementById("btn-toggle-list-view").classList.add("hidden");
+        this.startTimer(this.examDurationMinutes * 60);
+        this.showView("quiz");
+        this.renderQuiz();
+      },
+
+      startWrongReview() {
+        if (this.wrongIds.length === 0) return;
+        this.mode = "wrong";
+        this.practiceLayout = "single";
+        const list = QUESTIONS_DATA.filter(q => this.wrongIds.includes(q.id));
+        this.activeQuestions = this.shuffleArray(list);
+        this.resetSessionState();
+        this.setupQuizUI(`Ôn lại câu sai (${list.length} câu)`, "bg-amber-100 text-amber-800");
+        document.getElementById("btn-toggle-list-view").classList.remove("hidden");
+        this.showView("quiz");
+        this.renderQuiz();
+      },
+
+      restartCurrentMode() {
+        if (this.mode === "practice") this.startPractice();
+        else if (this.mode === "exam") this.startExam();
+        else if (this.mode === "wrong") {
+          if (this.wrongIds.length > 0) this.startWrongReview();
+          else this.goHome();
+        } else this.goHome();
+      },
+
+      resetSessionState() {
+        this.userAnswers = {};
+        this.flaggedIds = new Set();
+        this.currentIndex = 0;
+        this.startTime = Date.now();
+        this.elapsedSeconds = 0;
+        this.stopTimer();
+      },
+
+      setupQuizUI(badgeText, badgeClasses) {
+        const badge = document.getElementById("quiz-mode-badge");
+        badge.textContent = badgeText;
+        badge.className = `px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide ${badgeClasses}`;
+        document.getElementById("palette-count").textContent = `${this.activeQuestions.length} câu`;
+        this.updateProgressBar();
+        this.updateLegend();
+      },
+
+      updateLegend() {
+        const legend = document.getElementById("palette-legend");
+        if (this.mode === "exam") {
+          legend.innerHTML = `
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-brand-600"></span> Đã làm</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Gắn cờ</span>
+          `;
+        } else {
+          legend.innerHTML = `
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-100 border border-slate-300"></span> Chưa làm</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Đúng</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Sai</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400"></span> Gắn cờ</span>
+          `;
+        }
+      },
+
+      // --- Timer ---
+      startTimer(totalSeconds) {
+        this.secondsRemaining = totalSeconds;
+        const badge = document.getElementById("timer-badge");
+        badge.classList.remove("hidden");
+        badge.classList.add("flex");
+        this.updateTimerText();
+
+        this.timerInterval = setInterval(() => {
+          this.secondsRemaining--;
+          this.updateTimerText();
+          if (this.secondsRemaining <= 0) {
+            this.stopTimer();
+            this.submitQuiz(true);
+          }
+        }, 1000);
+      },
+
+      stopTimer() {
+        if (this.timerInterval) {
+          clearInterval(this.timerInterval);
+          this.timerInterval = null;
+        }
+      },
+
+      updateTimerText() {
+        const mins = Math.floor(Math.max(0, this.secondsRemaining) / 60);
+        const secs = Math.max(0, this.secondsRemaining) % 60;
+        const text = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+        const el = document.getElementById("timer-text");
+        el.textContent = text;
+
+        if (this.secondsRemaining <= 300) {
+          el.classList.add("text-rose-400");
+        } else {
+          el.classList.remove("text-rose-400");
+        }
+      },
+
+      formatDuration(totalSecs) {
+        const mins = Math.floor(totalSecs / 60);
+        const secs = totalSecs % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      },
+
+      // --- Rendering ---
+      togglePracticeLayoutInQuiz() {
+        if (this.mode === "exam") return;
+        this.practiceLayout = this.practiceLayout === "single" ? "list" : "single";
+        this.renderQuiz();
+      },
+
+      renderQuiz() {
+        const singleLayout = document.getElementById("quiz-single-layout");
+        const listLayout = document.getElementById("quiz-list-layout");
+        const toggleBtn = document.getElementById("btn-toggle-list-view");
+
+        if (this.practiceLayout === "list" && this.mode !== "exam") {
+          singleLayout.classList.add("hidden");
+          listLayout.classList.remove("hidden");
+          toggleBtn.textContent = "Xem từng câu";
+          this.renderListView();
+        } else {
+          singleLayout.classList.remove("hidden");
+          listLayout.classList.add("hidden");
+          toggleBtn.textContent = "Xem dạng danh sách";
+          this.renderSingleQuestion();
+          this.renderQuestionGrid();
+        }
+      },
+
+      renderSingleQuestion() {
+        const q = this.activeQuestions[this.currentIndex];
+        if (!q) return;
+
+        document.getElementById("question-number-badge").textContent = `Câu ${this.currentIndex + 1} / ${this.activeQuestions.length}`;
+        document.getElementById("question-original-badge").textContent = `(Mã gốc: #${q.id})`;
+        document.getElementById("question-text").textContent = q.question;
+
+        // Flag button
+        const isFlagged = this.flaggedIds.has(q.id);
+        const btnFlag = document.getElementById("btn-flag");
+        const btnFlagText = document.getElementById("btn-flag-text");
+        if (isFlagged) {
+          btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-amber-300 bg-amber-50 text-xs sm:text-sm font-semibold text-amber-700 transition";
+          btnFlagText.textContent = "Đã gắn cờ";
+        } else {
+          btnFlag.className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition";
+          btnFlagText.textContent = "Gắn cờ xem lại";
+        }
+
+        // Options
+        const container = document.getElementById("options-container");
+        const selected = this.userAnswers[q.id];
+        const showFeedback = this.mode !== "exam" && Boolean(selected);
+
+        container.innerHTML = ["A", "B", "C", "D"].map(key => {
+          const text = q.options[key];
+          let cls = "border-slate-200 bg-white hover:border-brand-400 hover:bg-blue-50/40 text-slate-800";
+          let badgeCls = "bg-slate-100 text-slate-700";
+
+          if (showFeedback) {
+            if (key === q.answer) {
+              cls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+              badgeCls = "bg-emerald-600 text-white";
+            } else if (key === selected && selected !== q.answer) {
+              cls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+              badgeCls = "bg-rose-600 text-white";
+            } else {
+              cls = "border-slate-200 bg-slate-50/60 text-slate-500";
+            }
+          } else if (selected === key) {
+            cls = "border-brand-600 bg-brand-50 text-brand-900 ring-1 ring-brand-600";
+            badgeCls = "bg-brand-700 text-white";
+          }
+
+          return `
+            <button type="button" onclick="app.selectAnswer(${q.id}, '${key}')"
+              class="w-full text-left p-4 rounded-xl border transition flex items-start gap-3.5 ${cls}">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 ${badgeCls}">
+                ${key}
+              </span>
+              <span class="text-sm sm:text-base leading-relaxed pt-0.5 flex-1">${text}</span>
+            </button>
+          `;
+        }).join("");
+
+        // Instant feedback banner
+        const feedbackEl = document.getElementById("instant-feedback");
+        if (showFeedback) {
+          feedbackEl.classList.remove("hidden");
+          if (selected === q.answer) {
+            feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-medium border border-emerald-200 bg-emerald-50 text-emerald-800";
+            feedbackEl.innerHTML = `✅ <strong>Chính xác!</strong> Bạn đã chọn đúng đáp án <strong>${q.answer}</strong>.`;
+          } else {
+            feedbackEl.className = "mt-5 p-4 rounded-xl text-sm font-medium border border-rose-200 bg-rose-50 text-rose-800";
+            feedbackEl.innerHTML = `❌ <strong>Chưa đúng!</strong> Bạn chọn <strong>${selected}</strong>. Đáp án đúng là <strong>${q.answer}. ${q.options[q.answer]}</strong>`;
+          }
+        } else {
+          feedbackEl.classList.add("hidden");
+        }
+
+        // Prev/Next buttons
+        document.getElementById("btn-prev").disabled = this.currentIndex === 0;
+        document.getElementById("btn-next").disabled = this.currentIndex === this.activeQuestions.length - 1;
+      },
+
+      renderQuestionGrid() {
+        const grid = document.getElementById("question-grid");
+        grid.innerHTML = this.activeQuestions.map((q, idx) => {
+          const isCurrent = idx === this.currentIndex;
+          const isFlagged = this.flaggedIds.has(q.id);
+          const ans = this.userAnswers[q.id];
+
+          let cls = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+          if (isFlagged) {
+            cls = "bg-amber-400 text-amber-950 border-amber-500 font-bold";
+          } else if (ans) {
+            if (this.mode === "exam") {
+              cls = "bg-brand-600 text-white border-brand-700";
+            } else {
+              cls = ans === q.answer
+                ? "bg-emerald-500 text-white border-emerald-600"
+                : "bg-rose-500 text-white border-rose-600";
+            }
+          }
+
+          if (isCurrent) {
+            cls += " ring-2 ring-offset-1 ring-brand-900";
+          }
+
+          return `
+            <button type="button" onclick="app.jumpToQuestion(${idx})"
+              class="h-10 rounded-lg border text-xs sm:text-sm font-semibold transition flex items-center justify-center relative ${cls}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join("");
+      },
+
+      renderListView() {
+        const container = document.getElementById("quiz-list-layout");
+        container.innerHTML = this.activeQuestions.map((q, idx) => {
+          const selected = this.userAnswers[q.id];
+          const showFeedback = Boolean(selected);
+
+          const optionsHtml = ["A", "B", "C", "D"].map(key => {
+            let cls = "border-slate-200 bg-white hover:border-brand-400 hover:bg-blue-50/40 text-slate-800";
+            let badgeCls = "bg-slate-100 text-slate-700";
+
+            if (showFeedback) {
+              if (key === q.answer) {
+                cls = "border-emerald-500 bg-emerald-50 text-emerald-900 ring-1 ring-emerald-500";
+                badgeCls = "bg-emerald-600 text-white";
+              } else if (key === selected && selected !== q.answer) {
+                cls = "border-rose-500 bg-rose-50 text-rose-900 ring-1 ring-rose-500";
+                badgeCls = "bg-rose-600 text-white";
+              } else {
+                cls = "border-slate-200 bg-slate-50/60 text-slate-500";
+              }
+            }
+
+            return `
+              <button type="button" onclick="app.selectAnswer(${q.id}, '${key}')"
+                class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${cls}">
+                <span class="w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ${badgeCls}">${key}</span>
+                <span class="text-sm leading-relaxed pt-0.5 flex-1">${q.options[key]}</span>
+              </button>
+            `;
+          }).join("");
+
+          let feedbackHtml = "";
+          if (showFeedback) {
+            if (selected === q.answer) {
+              feedbackHtml = `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium border border-emerald-200 bg-emerald-50 text-emerald-800">✅ <strong>Chính xác!</strong> Đáp án đúng là <strong>${q.answer}</strong>.</div>`;
+            } else {
+              feedbackHtml = `<div class="mt-3 p-3 rounded-xl text-xs sm:text-sm font-medium border border-rose-200 bg-rose-50 text-rose-800">❌ <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${q.answer}. ${q.options[q.answer]}</strong></div>`;
+            }
+          }
+
+          return `
+            <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
+              <div class="flex items-center gap-2 mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-brand-900 text-white text-xs font-bold">Câu ${idx + 1}</span>
+                <span class="text-xs text-slate-400">(Mã gốc: #${q.id})</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-4 leading-relaxed">${q.question}</h3>
+              <div class="space-y-2.5">${optionsHtml}</div>
+              ${feedbackHtml}
+            </div>
+          `;
+        }).join("");
+      },
+
+      // --- Interactions ---
+      selectAnswer(questionId, optionKey) {
+        this.userAnswers[questionId] = optionKey;
+
+        // Track wrong answers live in practice/wrong mode
+        if (this.mode !== "exam") {
+          const q = QUESTIONS_DATA.find(item => item.id === questionId);
+          if (q) {
+            if (optionKey !== q.answer) {
+              if (!this.wrongIds.includes(questionId)) this.wrongIds.push(questionId);
+            } else if (this.mode === "wrong") {
+              this.wrongIds = this.wrongIds.filter(id => id !== questionId);
+            }
+            this.saveWrongIds();
+          }
+        }
+
+        this.updateProgressBar();
+        if (this.practiceLayout === "list" && this.mode !== "exam") {
+          this.renderListView();
+        } else {
+          this.renderSingleQuestion();
+          this.renderQuestionGrid();
+        }
+      },
+
+      toggleFlag() {
+        const q = this.activeQuestions[this.currentIndex];
+        if (!q) return;
+        if (this.flaggedIds.has(q.id)) {
+          this.flaggedIds.delete(q.id);
+        } else {
+          this.flaggedIds.add(q.id);
+        }
+        this.renderSingleQuestion();
+        this.renderQuestionGrid();
+      },
+
+      jumpToQuestion(idx) {
+        this.currentIndex = idx;
+        this.renderSingleQuestion();
+        this.renderQuestionGrid();
+      },
+
+      prevQuestion() {
+        if (this.currentIndex > 0) {
+          this.currentIndex--;
+          this.renderSingleQuestion();
+          this.renderQuestionGrid();
+        }
+      },
+
+      nextQuestion() {
+        if (this.currentIndex < this.activeQuestions.length - 1) {
+          this.currentIndex++;
+          this.renderSingleQuestion();
+          this.renderQuestionGrid();
+        }
+      },
+
+      updateProgressBar() {
+        const total = this.activeQuestions.length;
+        const answered = Object.keys(this.userAnswers).length;
+        const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+        document.getElementById("quiz-progress-text").textContent = `Đã trả lời: ${answered} / ${total}`;
+        document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+      },
+
+      // --- Submit & Result ---
+      confirmSubmit() {
+        const total = this.activeQuestions.length;
+        const answered = Object.keys(this.userAnswers).length;
+        const unanswered = total - answered;
+
+        const msg = unanswered > 0
+          ? `Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc chắn muốn nộp bài và xem kết quả ngay không?`
+          : `Bạn đã trả lời đầy đủ ${total}/${total} câu hỏi. Xác nhận nộp bài?`;
+
+        this.openModal("Xác nhận nộp bài", msg, () => {
+          this.closeModal();
+          this.submitQuiz(false);
+        });
+      },
+
+      submitQuiz(isAutoSubmit = false) {
+        this.stopTimer();
+        this.elapsedSeconds = Math.floor((Date.now() - this.startTime) / 1000);
+
+        const total = this.activeQuestions.length;
+        let correct = 0;
+        const sessionWrong = [];
+
+        this.activeQuestions.forEach(q => {
+          const userAns = this.userAnswers[q.id];
+          if (userAns === q.answer) {
+            correct++;
+          } else {
+            sessionWrong.push(q.id);
+          }
+        });
+
+        // Update saved wrong list on exam submit
+        if (this.mode === "exam") {
+          const updated = new Set([...this.wrongIds, ...sessionWrong]);
+          // Remove questions answered correctly in this exam
+          this.activeQuestions.forEach(q => {
+            if (this.userAnswers[q.id] === q.answer) {
+              updated.delete(q.id);
+            }
+          });
+          this.wrongIds = [...updated];
+          this.saveWrongIds();
+        }
+
+        const wrong = total - correct;
+        const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+        const score10 = total > 0 ? ((correct / total) * 10).toFixed(1) : "0.0";
+        const passThreshold = total === 50 ? 35 : Math.ceil(total * 0.7);
+        const passed = correct >= passThreshold;
+
+        // Populate Result UI
+        const circle = document.getElementById("result-circle");
+        const scoreEl = document.getElementById("result-score-10");
+        const statusBadge = document.getElementById("result-status-badge");
+        const titleEl = document.getElementById("result-title");
+        const subtitleEl = document.getElementById("result-subtitle");
+
+        scoreEl.textContent = score10;
+        if (passed) {
+          circle.className = "w-36 h-36 sm:w-40 sm:h-40 rounded-full flex flex-col items-center justify-center border-8 border-emerald-500 bg-emerald-50 shrink-0";
+          scoreEl.className = "text-4xl font-extrabold text-emerald-700";
+          statusBadge.className = "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-emerald-100 text-emerald-800";
+          statusBadge.textContent = "ĐẠT YÊU CẦU";
+          titleEl.textContent = isAutoSubmit ? "Hết giờ! Chúc mừng bạn đã ĐẠT" : "Chúc mừng bạn đã ĐẠT!";
+        } else {
+          circle.className = "w-36 h-36 sm:w-40 sm:h-40 rounded-full flex flex-col items-center justify-center border-8 border-rose-500 bg-rose-50 shrink-0";
+          scoreEl.className = "text-4xl font-extrabold text-rose-700";
+          statusBadge.className = "inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 bg-rose-100 text-rose-800";
+          statusBadge.textContent = "CHƯA ĐẠT";
+          titleEl.textContent = isAutoSubmit ? "Hết giờ làm bài!" : "Cần ôn luyện thêm!";
+        }
+
+        subtitleEl.textContent = `Tiêu chuẩn đạt: Từ ${passThreshold}/${total} câu đúng trở lên (tương đương 7.0 điểm).`;
+
+        document.getElementById("result-correct-count").textContent = `${correct} / ${total}`;
+        document.getElementById("result-wrong-count").textContent = `${wrong}`;
+        document.getElementById("result-percent").textContent = `${percent}%`;
+        document.getElementById("result-time").textContent = this.formatDuration(this.elapsedSeconds);
+
+        this.reviewFilter = "all";
+        this.updateFilterButtons();
+        this.renderReviewList();
+        this.showView("result");
+      },
+
+      filterReview(filter) {
+        this.reviewFilter = filter;
+        this.updateFilterButtons();
+        this.renderReviewList();
+      },
+
+      updateFilterButtons() {
+        document.querySelectorAll(".review-filter-btn").forEach(btn => {
+          const f = btn.getAttribute("data-filter");
+          if (f === this.reviewFilter) {
+            btn.className = "review-filter-btn px-3.5 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition";
+          } else {
+            btn.className = "review-filter-btn px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition";
+          }
+        });
+      },
+
+      renderReviewList() {
+        const container = document.getElementById("review-list");
+        const filtered = this.activeQuestions
+          .map((q, idx) => ({ q, idx, userAns: this.userAnswers[q.id] }))
+          .filter(item => {
+            if (this.reviewFilter === "correct") return item.userAns === item.q.answer;
+            if (this.reviewFilter === "wrong") return item.userAns !== item.q.answer;
+            return true;
+          });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-10 text-slate-500 text-sm">
+              Không có câu hỏi nào trong bộ lọc này.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered.map(({ q, idx, userAns }) => {
+          const isCorrect = userAns === q.answer;
+          const statusHtml = isCorrect
+            ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Đúng</span>`
+            : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">${userAns ? "Sai" : "Chưa làm"}</span>`;
+
+          const optionsHtml = ["A", "B", "C", "D"].map(key => {
+            let cls = "border-slate-200 bg-slate-50/50 text-slate-600";
+            let badgeCls = "bg-slate-200 text-slate-700";
+
+            if (key === q.answer) {
+              cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium";
+              badgeCls = "bg-emerald-600 text-white";
+            } else if (key === userAns && userAns !== q.answer) {
+              cls = "border-rose-500 bg-rose-50 text-rose-900";
+              badgeCls = "bg-rose-600 text-white";
+            }
+
+            return `
+              <div class="p-3 rounded-xl border flex items-start gap-3 text-sm ${cls}">
+                <span class="w-6 h-6 rounded-md flex items-center justify-center font-bold text-xs shrink-0 ${badgeCls}">${key}</span>
+                <span class="flex-1 leading-relaxed">${q.options[key]}</span>
+              </div>
+            `;
+          }).join("");
+
+          return `
+            <div class="p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-brand-800 bg-brand-50 px-2.5 py-1 rounded-lg">Câu ${idx + 1}</span>
+                  <span class="text-xs text-slate-400">(Mã gốc: #${q.id})</span>
+                </div>
+                ${statusHtml}
+              </div>
+              <p class="font-bold text-slate-900 text-sm sm:text-base mb-3 leading-relaxed">${q.question}</p>
+              <div class="space-y-2">${optionsHtml}</div>
+            </div>
+          `;
+        }).join("");
+      },
+
+      // --- Modal ---
+      openModal(title, message, onConfirm) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-message").textContent = message;
+        const confirmBtn = document.getElementById("modal-confirm");
+        confirmBtn.onclick = onConfirm;
+        document.getElementById("modal-overlay").classList.remove("hidden");
+      },
+
+      closeModal() {
+        document.getElementById("modal-overlay").classList.add("hidden");
+      }
+    };
+
+    // Khởi chạy ứng dụng khi trang tải xong
+    window.addEventListener("DOMContentLoaded", () => app.init());
+  </script>
+</body>
+</html>
