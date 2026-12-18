@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trang chủ Đào tạo Bất động sản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 0.95rem;
+      color: #475569;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(30, 58, 138, 0.12);
+      border-color: #3b82f6;
+    }
+    .badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .card p {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.5;
+      flex-grow: 1;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: #1e40af;
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      margin-top: 4px;
+    }
+    .card:hover .btn {
+      background: #1d4ed8;
+    }
+    .footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Hệ thống Ôn tập & Thi thử BĐS</h1>
+      <p>Chọn chuyên đề bạn muốn luyện tập trắc nghiệm</p>
+    </div>
+
+    <div class="grid">
+      <a class="card" href="./moigioi.html">
+        <span class="badge">50 câu hỏi</span>
+        <h2>Chuyên đề Môi giới BĐS</h2>
+        <p>Ôn tập và thi thử kiến thức chuyên môn & kiến thức cơ sở về môi giới bất động sản.</p>
+        <span class="btn">Bắt đầu luyện tập →</span>
+      </a>
+
+      <a class="card" href="./sanBDS.html">
+        <span class="badge">50 câu hỏi</span>
+        <h2>Chuyên đề Điều hành Sàn</h2>
+        <p>Ôn tập và thi thử kiến thức quản lý, thành lập và điều hành sàn giao dịch bất động sản.</p>
+        <span class="btn">Bắt đầu luyện tập →</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      Lưu tiến độ & câu sai riêng biệt cho từng chuyên đề trên trình duyệt
+    </div>
+  </div>
+</body>
+</html>
